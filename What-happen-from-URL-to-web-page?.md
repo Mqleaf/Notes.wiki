@@ -110,6 +110,7 @@ URL包含的信息：协议、网络地址:端口号、资源路径、查询字�
 ### 12.关闭TCP连接或继续保持连接
 
   通过四次挥手关闭连接(FIN ACK,** ACK, FIN ACK,** ACK)。
+<img src="https://github.com/Mqleaf/Notes/blob/master/what_happen.img/tcp_disconnect.png" alt="TCP连接" width="90%" height="90%">
 
 参考资料：
 
