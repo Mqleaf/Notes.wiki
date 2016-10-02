@@ -19,11 +19,9 @@ URL包含的信息：协议、网络地址:端口号、资源路径、查询字�
 如果同时存在cache-control和Expires，浏览器总是优先使用cache-control。
 
     cache-control还有其他指令：
-
    （请求/响应指令）
     no-cache,使用缓存前必须和服务器进行确认，也就是需要发起请求。
     no-store,不缓存；
-
    （响应指令）
     public，缓存文件保存在缓存服务器上，且其他用户也可以访问；
     private，只有特定用户才能访问该缓存资源。
