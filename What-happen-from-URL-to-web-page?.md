@@ -112,6 +112,10 @@ URL包含的信息：协议、网络地址:端口号、资源路径、查询字�
   通过四次挥手关闭连接(FIN ACK,** ACK, FIN ACK,** ACK)。
 <img src="https://github.com/Mqleaf/Notes/blob/master/what_happen.img/tcp_disconnect.png" alt="TCP连接" width="90%" height="90%">
 
+为什么需要进行四次握手？
+
+
+
 参考资料：
 
 [涵盖软硬件的回答](http://fex.baidu.com/blog/2014/05/what-happen/)
