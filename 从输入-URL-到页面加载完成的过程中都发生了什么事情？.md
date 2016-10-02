@@ -74,9 +74,11 @@ URL包含的信息：协议、网络地址:端口号、资源路径、查询字�
 
 ### 6.服务器收到请求，从它的文档空间中查找资源并返回HTTP响应。
 
-### 7.浏览器接受 HTTP 响应。
+### 7.浏览器接受 HTTP 响应。检查 HTTP header 里的状态码，并做出不同的处理方式。
 
-### 8.检查 HTTP header 里的状态码，并做出不同的处理方式。比如404显示错误页面，304使用缓存，200下一步解码和渲染， 204页面不会发生更新。
+  比如404显示错误页面，304使用缓存，200下一步解码和渲染， 204页面不会发生更新。
+
+  常见状态码：
 
   200 ok, 204 no content, 206 partial content
 
@@ -86,27 +88,27 @@ URL包含的信息：协议、网络地址:端口号、资源路径、查询字�
 
   500 internal server error，503 service unavailable
 
-### 9.如果是可以缓存的，这个响应则会被存储起来。
+### 8.如果是可以缓存的，这个响应则会被存储起来。
 
   根据首部字段判断是否进行缓存。例如，Cache-Control, no-cache(每次使用缓存前和服务器确认)，no-store 绝对禁止缓存
 
-### 10.解码
+### 9.解码
 
-  10.1 浏览器拿到index.html文件后，就开始解析其中的html代码，遇到js/css/image等静态资源时，就向服务器端去请求下载
+  9.1 浏览器拿到index.html文件后，就开始解析其中的html代码，遇到js/css/image等静态资源时，就向服务器端去请求下载
 
-  10.2 解析成对应的树形数据结构DOM tree， CSSOM tree ，Javascript脚本，通过DOM API和CSSOM API来操作DOM Tree和CSS Rule Tree
+  9.2 解析成对应的树形数据结构DOM tree， CSSOM tree ，Javascript脚本，通过DOM API和CSSOM API来操作DOM Tree和CSS Rule Tree
 
-### 11.渲染
+### 10.渲染
 
-  11.1 计算CSS样式（JS可动态修改dom或css,进一步改变渲染树和分布）
+  10.1 计算CSS样式（JS可动态修改dom或css,进一步改变渲染树和分布）
 
-  11.2 构建渲染树（Repaint——屏幕的一部分要重画，比如某个CSS的背景色变了，元素的几何尺寸没有变。Reflow——几何尺寸变了，我们需要重新验证并计算Render Tree。）
+  10.2 构建渲染树（Repaint——屏幕的一部分要重画，比如某个CSS的背景色变了，元素的几何尺寸没有变。Reflow——几何尺寸变了，我们需要重新验证并计算Render Tree。）
 
-  11.3 确认布局（定位坐标和大小，是否换行，各种position, overflow, z-index属性 ……）
+  10.3 确认布局（定位坐标和大小，是否换行，各种position, overflow, z-index属性 ……）
 
-  11.4 绘制（调用操作系统Native GUI的API绘制，将每个节点转化为实际像素绘制到视口上）
+  10.4 绘制（调用操作系统Native GUI的API绘制，将每个节点转化为实际像素绘制到视口上）
 
-### 12.关闭TCP连接或继续保持连接
+### 11.关闭TCP连接或继续保持连接
 
   通过四次挥手关闭连接(FIN ACK,** ACK, FIN ACK,** ACK)。
 <img src="https://github.com/Mqleaf/Notes/blob/master/what_happen.img/tcp_disconnect.png" alt="TCP连接" width="90%" height="90%">
