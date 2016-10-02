@@ -59,8 +59,10 @@ URL包含的信息：协议、网络地址:端口号、资源路径、查询字�
   否则，1）未用转发模式，按根域服务器 ->顶级域,.com->第二层域，example.com ->子域，www.example.com的顺序找到IP地址。2）用转发模式，按上一级DNS服务器->上上级->....逐级向上查询找到IP地址。
 
 ### 4.浏览器与服务器通过三次握手(SYN,SYN/ACK,ACK)建立TCP 连接
-<img src="https://github.com/Mqleaf/Notes/blob/master/what_happen.img/tcp_connect.png" alt="TCP连接" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/what_happen.img/tcp_connect.png" alt="TCP连接" width="90%" height="90%">
+
 为什么需要进行三次握手，而不是两次握手？
+
 原因是两次握手不可靠。比如，浏览器发送一个连接请求包A，但包A在半路上堵车了，浏览器就认为包A丢失了，所以重新发生一个请求包B给服务器。服务器收到请求，建立连接。两端进行通信，结束后关闭连接。但是这时候，包A到达了服务器，服务器不知道这是一个无效的包，所以进行响应。这时两次握手已经完成，两端就建立起一个无效的连接。但浏览器认为自己没发出请求，所以不会回应，这样就让服务器白白等待回应，浪费了服务器资源。而三次握手的机制下，浏览器知道自己并没有请求连接，会发送拒绝包给服务器，服务器收到回应后也会结束这次无效的连接。
 
 ### 5.浏览器向服务器发送HTTP请求。
