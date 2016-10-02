@@ -38,7 +38,7 @@ URL包含的信息：协议、网络地址:端口号、资源路径、查询字�
 
 2.3 贴一个缓存机制的图（来自[浅谈web缓存](http://www.alloyteam.com/2016/03/discussion-on-web-caching/#prettyPhoto)）
 
-![缓存流程图](http://cdn.alloyteam.com/wp-content/uploads/2016/03/%E5%9B%BE%E7%89%8761.png)
+    ![缓存流程图](https://github.com/Mqleaf/Notes/blob/master/what_happen/cache%20process.png)
 
 2.4 除了http首部设置缓存，HTML5的manifest文件也可以设置缓存。但现在已经被标准舍弃，也就没有讨论的必要。
 
