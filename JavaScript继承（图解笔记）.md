@@ -8,6 +8,7 @@ JavaScript有多种继承模式，总结起来用到的方法有：原型链的�
 这篇文章讲得很清晰，让我们明白：所有JS对象源于null，并通过原型指针和原型对象来实现继承。
 
 构造函数和原型对象的关系如下：
+
 <img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/prototype.png" alt="原型与构造函数" width="70%" height="70%">
 
 每个构造函数都有一个prototype属性，指向函数的原型对象；原型对象中又有一个constructor属性，重新指向构造函数。而对象实例中有一个原型指针\[\[prototype\]\]（在Firefox、Safari和Chrome中，对应属性\_\_proto\_\_），指向原型对象。
@@ -95,7 +96,7 @@ alert(instance2.colors);  // "red","blue","green"
 instance2.sayName();      //"Greg"
 instance2.sayAge();       //27
 ```
-<img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/combine.png" alt="组合式继承" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/combine.png" alt="组合式继承" width="90%" height="90%">
 
 通过借用构造函数来继承属性，原型链来继承方法。结合了两者的优点，让实例们即保持个性，又共享方法。
 组合继承的问题：
@@ -124,7 +125,7 @@ yetAnotherPerson.friends.push("Barbie");
 alert(person.friends);  //"Shelby,Court,Van,Rob,Barbie"
 ```
 
-<img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/clone.png" alt="原型式继承" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/clone.png" alt="原型式继承" width="90%" height="90%">
 
 以一个对象为基础，通过object()函数进行浅复制，再将得到的对象实例加以修改。
 可以看到，这种继承方法是没有父类和子类的，只是通过复制对象来得到副本。
