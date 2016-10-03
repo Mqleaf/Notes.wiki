@@ -1,7 +1,7 @@
 复习了JavaScript的面向对象，也该整理一下笔记。
 
 JavaScript有多种继承模式，总结起来用到的方法有：原型链的传递、构造函数的借用、对象的复制。
-![](http://upload-images.jianshu.io/upload_images/3160413-ac0d03c8cc9aa270.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/table.png" alt="缓存流程图" width="70%" height="70%">
 
 对于原型链和原型的解释，可参考：[JavaScript 原型中的哲学思想](http://gold.xitu.io/entry/57e49e7b2e958a0054275192)
 这篇文章讲得很清晰，让我们明白：所有JS对象源于null，并通过原型指针和原型对象来实现继承。
