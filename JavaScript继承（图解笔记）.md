@@ -1,13 +1,14 @@
 复习了JavaScript的面向对象，也该整理一下笔记。
 
 JavaScript有多种继承模式，总结起来用到的方法有：原型链的传递、构造函数的借用、对象的复制。
-<img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/table.png" alt="缓存流程图" width="70%" height="70%">
+
+<img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/table.png" alt="对比图" width="70%" height="70%">
 
 对于原型链和原型的解释，可参考：[JavaScript 原型中的哲学思想](http://gold.xitu.io/entry/57e49e7b2e958a0054275192)
 这篇文章讲得很清晰，让我们明白：所有JS对象源于null，并通过原型指针和原型对象来实现继承。
 
 构造函数和原型对象的关系如下：
-![](http://upload-images.jianshu.io/upload_images/3160413-61a55c5330b5cf52.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/prototype.png" alt="原型与构造函数" width="70%" height="70%">
 
 每个构造函数都有一个prototype属性，指向函数的原型对象；原型对象中又有一个constructor属性，重新指向构造函数。而对象实例中有一个原型指针\[\[prototype\]\]（在Firefox、Safari和Chrome中，对应属性\_\_proto\_\_），指向原型对象。
 明白原型之后，就进入正题继承了。
@@ -32,7 +33,7 @@ alert(instance.getSuperValue());//true
 
 ```
 
-![](http://upload-images.jianshu.io/upload_images/3160413-24e73699b9950f8f.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/prototype_link.png" alt="原型链继承" width="70%" height="70%">
 
 通过SubType.prototype=new SuperType()，实现了以下三点：
 A：重写了SubType的原型，让子类原型和子类构造函数之间断开联系。
@@ -56,7 +57,7 @@ var instance = new SubType();
 alert(instance.name);  //"Nicholas"
 alert(instance.age);  //29
 ```
-![](http://upload-images.jianshu.io/upload_images/3160413-42f9b1bcf83e9181.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/constructor.png" alt="构造函数继承" width="70%" height="70%">
 
 通过SuperType.call(this)，在子类构造函数中调用了父类的构造函数，创建子类实例会执行子类的构造函数（含父类的构造函数），也就完成了继承。当然，子类和父类的原型是没有关系的，子类实例不能访问父类原型对象中的属性和方法。
 构造函数继承的问题：
@@ -94,7 +95,7 @@ alert(instance2.colors);  // "red","blue","green"
 instance2.sayName();      //"Greg"
 instance2.sayAge();       //27
 ```
-![](http://upload-images.jianshu.io/upload_images/3160413-90fc180e703635dd.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/combine.png" alt="组合式继承" width="70%" height="70%">
 
 通过借用构造函数来继承属性，原型链来继承方法。结合了两者的优点，让实例们即保持个性，又共享方法。
 组合继承的问题：
@@ -123,7 +124,7 @@ yetAnotherPerson.friends.push("Barbie");
 alert(person.friends);  //"Shelby,Court,Van,Rob,Barbie"
 ```
 
-![](http://upload-images.jianshu.io/upload_images/3160413-c912484dd2143e5a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/clone.png" alt="原型式继承" width="70%" height="70%">
 
 以一个对象为基础，通过object()函数进行浅复制，再将得到的对象实例加以修改。
 可以看到，这种继承方法是没有父类和子类的，只是通过复制对象来得到副本。
@@ -172,7 +173,7 @@ SubType.prototype.sayAge = function(){
    alert(this.age);
 }
 ```
-![](http://upload-images.jianshu.io/upload_images/3160413-17b3bdf8fb775838.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+<img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/combine_clone.png" alt="构造函数继承" width="100%" height="100%">
 
 顾名思义，这种继承模式就是寄生式（复制）+组合式（原型链+构造函数），将几种方法组合起来。解决了组合式继承两次调用父类构造函数的问题。
 
