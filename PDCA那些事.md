@@ -9,14 +9,14 @@ PDCA，即Plan-Do-Check-Act循环。一开始我觉得很奇怪，都已经有Do
 ## 任务表
 贯穿整个过程，把每一步的任务都记录下来，进行跟踪。计划时：明确任务内容、谁负责、计划完成时间。完成后：记录结果和实际完成时间。
 
-<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/assignment.png" alt="任务表" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/assignment.png" alt="任务表" width="80%" height="80%">
 
 ## Plan
 **1．使用5W2H描述问题，还原问题发生时的情景。**
 
 描述问题的时候，一定要牢记三现主义，要和客户、驻场、产线员工沟通，了解问题的细节。我们才能知道这到底是什么问题，这到底是不是一个问题。
 
-<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/5w2h.png" alt="5w2h" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/5w2h.png" alt="5w2h" width="80%" height="80%">
 
 5W2H是从客户的角度来描述问题：
 
@@ -56,14 +56,14 @@ PDCA，即Plan-Do-Check-Act循环。一开始我觉得很奇怪，都已经有Do
 
 客户：
 
-<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/24h_customer.png" alt="24h围堵措施_客户" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/24h_customer.png" alt="24h围堵措施_客户" width="80%" height="80%">
 
 在客户产线，一般的围堵措施是挑选客户产线和库存的所有产品。保证客户能尽快恢复生产，毕竟停一分钟就会导致上千元的损失。
 
 我们内部：
 
 
-<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/24h_our.png" alt="24h围堵措施_内部" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/24h_our.png" alt="24h围堵措施_内部" width="80%" height="80%">
 
 最基本的围堵措施，依然是挑选产线、成品仓、在途、中转仓所有位置的产品。最重要的是不能有遗漏，以免不良再次流到客户端，造成客户再次投诉和重复挑选。这样实在很不好玩。
 
@@ -79,7 +79,7 @@ PDCA，即Plan-Do-Check-Act循环。一开始我觉得很奇怪，都已经有Do
 
 5）做好记录：
 
-<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/sorting.png" alt="挑选" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/sorting.png" alt="挑选" width="80%" height="80%">
 
 **3．挑选**
 
@@ -103,7 +103,7 @@ PDCA，即Plan-Do-Check-Act循环。一开始我觉得很奇怪，都已经有Do
 
 【其他】比如模穴号，模穴号相关，则一般是模具磨损等问题。而且这种问题，一般是批量的。其他有关信息都可以进行记录。
 
-<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/learn_from_sorting.png" alt="从挑选中学到什么" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/learn_from_sorting.png" alt="从挑选中学到什么" width="80%" height="80%">
 
 **4. FTA**
 
@@ -111,7 +111,7 @@ PDCA，即Plan-Do-Check-Act循环。一开始我觉得很奇怪，都已经有Do
 
 FTA从4M（人机料法）初步分析问题。比如LCD显示不全的问题，sorting后发现是滤光片装配不到位，怎样用4M分析它的发生原因？
 
-<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/good_bad.png" alt="好坏件" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/good_bad.png" alt="好坏件" width="90%" height="90%">
 
 【人】这是员工手动组装的零件。那么员工的技能是否达标呢？
 
@@ -129,7 +129,7 @@ FTA从4M（人机料法）初步分析问题。比如LCD显示不全的问题，
 
 避开误区后，就可以运用FTA进行分析了：
 
-<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/fta.png" alt="FTA" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/fta.png" alt="FTA" width="80%" height="80%">
 
 【人】因素为员工技能；控制点为认证标准；标准为技能水平达到2及2以上的员工可以上岗操作；好坏件都是技能水平2的员工生产；最后进行判断：标准OK，符合标准，没有相关性。（注意，当标准NOK或者不符合标准时，则应该得出有相关性）
 
@@ -149,7 +149,7 @@ FTA从4M（人机料法）初步分析问题。比如LCD显示不全的问题，
 
 通过FTA，明确问题的是因为定位点和定位槽间隙过宽引起的，就要进行问题深究了。5WHY很简单，就是不停问下去，直到根源。这里只讨论发生原因的5WHY，探测原因不讨论。
 
-<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/5why.png" alt="5why" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/5why.png" alt="5why" width="80%" height="80%">
 
 【1st WHY】为什么间隙设计过宽？
 
@@ -166,13 +166,13 @@ FTA从4M（人机料法）初步分析问题。比如LCD显示不全的问题，
 ## DO
 1．还原不良现象
 
-<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/reproduce.png" alt="还原不良" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/reproduce.png" alt="还原不良" width="80%" height="80%">
 
 其实这一步一般在做sorting的时候已经做了，只是放在这里，说明这个不良是可以还原的，证明我们的分析是正确的。
 
 2．长期措施
 
-<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/do.png" alt="长期措施" width="70%" height="70%">
+<img src="https://github.com/Mqleaf/Notes/blob/master/pdca.img/do.png" alt="长期措施" width="80%" height="80%">
 
 这里只给出发生原因的长期措施，探测方面的略过。当然，两个方面都要做长期措施，才是真正解决了问题。
 
