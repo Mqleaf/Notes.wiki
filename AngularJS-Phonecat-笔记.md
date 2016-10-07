@@ -1,5 +1,5 @@
 #导言
-学习AngularJS的实例教程PhoneCat Tutorial App时，发现网上的中文教程都比较久远，与英文版对应不上。所以，自己整理一个中文简明笔记。
+学习AngularJS的实例教程PhoneCat Tutorial App时，发现网上的中文教程都比较久远，与英文版对应不上，而且缺少组件和文件管理两节。所以自己整理一个中文简明笔记。
 
 教程展示一个Angular应用程序，涉及如下技术：
 
@@ -159,12 +159,12 @@ app/index.html:
 </body>
 </html>
 ```
-其中，ng-repeat="phone in phones"是一个AngularJS迭代器。这个迭代器告诉AngularJS用第一个<li>标签作为模板为列表中的每一部手机创建一个<li>元素。
+* ng-repeat="phone in phones"是一个AngularJS迭代器。这个迭代器告诉AngularJS用第一个\<li\>标签作为模板为列表中的每一部手机创建一个\<li\>元素。
 
-{{phone.name}}和{{phone.snippet}}是我们应用的一个数据模型引用，这些我们在PhoneListCtrl控制器里面都设置好了。
+* {{phone.name}}和{{phone.snippet}}是我们应用的一个数据模型引用，这些我们在PhoneListCtrl控制器里面都设置好了。
 
 ###模型和控制器
-在PhoneListCtrl控制器里面初始化了数据模型（这里只是一个包含了数组的函数，数组中存储的对象是手机数据列表）：
+在PhoneListCtrl控制器里面初始化了数据模型（这里只是一个包含了数组的函数，数组中存储的对象是手机数据列表）。
 
 app/js/controller.js:
 ```
@@ -302,7 +302,7 @@ describe('phoneList', function() {
 });
 ```
 
-#文件夹和文件管理
+#4 文件夹和文件管理
 重新组织文件，让代码结构更清晰，方便开发者快速查找到所需功能或片段:
 
 ###让每个功能/实体拥有自己的文件。
@@ -424,3 +424,63 @@ describe('phoneList', function() {
 });
 ```
 
+#5 搜索框--过滤迭代器
+###修改phone-list模板
+app/phone-list/phone-list.template.html:
+```
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-2">
+      <!--Sidebar content-->
+
+      Search: <input ng-model="$ctrl.query" />
+
+    </div>
+    <div class="col-md-10">
+      <!--Body content-->
+
+      <ul class="phones">
+        <li ng-repeat="phone in $ctrl.phones | filter:$ctrl.query">
+          <span>{{phone.name}}</span>
+          <p>{{phone.snippet}}</p>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</div>
+```
+*添加了一个<input>标签，并且使用AngularJS的$filter函数来处理ngRepeat指令的输入。
+*数据绑定：输入框和过滤器绑定"$ctrl.query"，当用户向输入框输入值时，过滤器可以马上获取该值。
+*搜索功能：filter函数使用query的值过滤数据，得到匹配query的手机数组。迭代器会根据filter生成的手机数组来自动更新视图。
+
+###端到端测试
+e2e-tests/scenarios.js:
+```
+describe('PhoneCat Application', function() {
+
+  describe('phoneList', function() {
+
+    beforeEach(function() {
+      browser.get('index.html');
+    });
+
+    it('should filter the phone list as a user types into the search box', function() {
+      var phoneList = element.all(by.repeater('phone in $ctrl.phones'));
+      var query = element(by.model('$ctrl.query'));
+
+      expect(phoneList.count()).toBe(3);
+
+      query.sendKeys('nexus');
+      expect(phoneList.count()).toBe(1);
+
+      query.clear();
+      query.sendKeys('motorola');
+      expect(phoneList.count()).toBe(2);
+    });
+
+  });
+
+});
+```
+命令行输入：npm run protractor，自动进行测试。
