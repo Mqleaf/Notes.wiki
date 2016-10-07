@@ -303,16 +303,16 @@ describe('phoneList', function() {
 ```
 
 #4 文件夹和文件管理
-重新组织文件，让代码结构更清晰，方便开发者快速查找到所需功能或片段:
+我们在这一节重构文件，让代码结构更清晰，方便开发者快速查找到所需功能或片段。
 
 ###让每个功能/实体拥有自己的文件。
-为什么？
+* 为什么？
 
 为了简单起见，开发者可能把所有代码都在一个文件中，或者将同一类型的代码放入同一个文件（例如在一个文件中放所有控制器，在另一文件中放所有部件，在第三个文件中放所有服务）。
 
 这似乎在一开始很好地工作，但随着应用程序代码的增长，这种结构会成为一种负担维护。随着添加越来越多的功能，文件将变得越来越大，我们将难以找到自己所需代码。
 
-怎么做？
+* 怎么做？
 
 将每个功能/实体（比如一个独立的控制器、一个独立的组件）放到单独的文件中。
 
@@ -326,9 +326,9 @@ app/
 ```
 ###按功能模块组织代码，而不是按功能组织代码。
 
-模块化结构的好处之一是代码重用 - 不仅在同一应用程序内，但在其他应用程序也可以重用。
+* 模块化结构的好处之一是代码重用 - 不仅在同一应用程序内，但在其他应用程序也可以重用。
 
-而代码重用的最后一个麻烦是：每个功能/部分需要声明自己、将自己注册到所有相关的模块。比如将组件注册到主模块，我们在新项目中复用该组件，就需要修改组件代码中的主模块名字。这样影响了功能的封装，复用需要修改内部代码。
+* 代码重用的最后一个阻碍是：每个功能/部分需要声明自己、将自己注册到所有相关的模块。比如将组件注册到主模块，我们在新项目中复用该组件，就需要修改组件代码中的主模块名字。这样影响了功能的封装，复用需要修改内部代码。
 
 以phoneList组件为例：
 ```
@@ -339,9 +339,7 @@ angular.
 假设我们需要开发另一个项目的手机列表。简单复制phoneList/目录到新项目，并在新项目index.html文件引入该脚本，就搞定了？
 好吧，没那么简单。新项目中没有phonecatApp模块，我们需要把代码中所有的“phonecatApp”改为新项目主模块的名称。这样子既费力，而且容易出错。
 
-更好的办法是：
-
-新增一个phonelist功能模块，将phonelist组件注册到这个模块上，（英语原文：在每个功能/部分中声明自己和需要所有相关模块），在主模块（phonecatApp）中声明各功能模块的依赖关系。
+* 更好的办法是新增一个phonelist功能模块，将phonelist组件注册到这个模块上，（英语原文：在每个功能/部分中声明自己和需要所有相关模块），在主模块（phonecatApp）中声明各功能模块的依赖关系。
 
 改变后的phonelist目录：
 ```
@@ -373,13 +371,11 @@ angular.module('phonecatApp', [
 
 ###外部HTML模板
 
-组件的模板让我们了解数据布局并将HTML代码片段展示给用户。在步骤3中，我们使用字符串的来编写内联模板，但这种方式并不理想的，尤其是对于较大的模板。
-
-更好的方式是使用.html文件编写HTML代码，这样在编辑器写代码更顺畅（例如特定的HTML颜色突出显示和自动完成），也能让组件更简洁易读。
+组件的模板让我们了解数据布局并将HTML代码片段展示给用户。在步骤3中，我们使用字符串的来编写内联模板，但这种方式并不理想的，尤其是对于较大的模板。更好的方式是使用.html文件编写HTML代码，这样在编辑器写代码更顺畅（例如特定的HTML颜色突出显示和自动完成），也能让组件更简洁易读。
 
 所以，我们会使用外部模板重构phoneList组件，在组件中用模板url属性指定需要加载的模板，并将模板放在phone-list/ 目录下。
 
-外部模板：
+增加外部模板：
 
 将HTML代码复制到app/phone-list/phone-list.template.html中。
 
@@ -396,9 +392,10 @@ component('phoneList', {
 ```
 当创建phoneList组件的一个实例时，phone-list.component.js会通过http请求得到app/phone-list/phone-list.template.html模板。
 
-使用外部模板虽然好，但会导致http请求增加。所以，Angular还通过[https://docs.angularjs.org/api/ng/service/$templateRequest]($templateRequest)和[https://docs.angularjs.org/api/ng/service/$templateCache]($templateCache)来管理外部模板。
+使用外部模板虽然好，但会导致http请求增加。所以，Angular还通过[$templateRequest](https://docs.angularjs.org/api/ng/service/$templateRequest)和[$templateCache](https://docs.angularjs.org/api/ng/service/$templateCache)来管理外部模板。
 
 ###文件目录最终布局
+```
 app/
   phone-list/
     phone-list.component.js
@@ -408,6 +405,7 @@ app/
   app.css
   app.module.js
   index.html
+```
 
 ###测试
 之前phonelist组件进行单元测试时，需要加载主模块，主模块代码增长会影响测试效率。现在只需要加载phonelist模块，这样更加载的内容更少、测试更快。
@@ -450,9 +448,9 @@ app/phone-list/phone-list.template.html:
   </div>
 </div>
 ```
-*添加了一个<input>标签，并且使用AngularJS的$filter函数来处理ngRepeat指令的输入。
-*数据绑定：输入框和过滤器绑定"$ctrl.query"，当用户向输入框输入值时，过滤器可以马上获取该值。
-*搜索功能：filter函数使用query的值过滤数据，得到匹配query的手机数组。迭代器会根据filter生成的手机数组来自动更新视图。
+* 添加了一个<input>标签，并且使用AngularJS的$filter函数来处理ngRepeat指令的输入。
+* 数据绑定：输入框和过滤器绑定"$ctrl.query"，当用户向输入框输入值时，过滤器可以马上获取该值。
+* 搜索功能：filter函数使用query的值过滤数据，得到匹配query的手机数组。迭代器会根据filter生成的手机数组来自动更新视图。
 
 ###端到端测试
 e2e-tests/scenarios.js:
