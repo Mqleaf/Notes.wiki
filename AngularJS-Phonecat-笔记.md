@@ -1,7 +1,11 @@
 #导言
 学习AngularJS的实例教程PhoneCat Tutorial App时，发现网上的中文教程都比较久远，与英文版对应不上，而且缺少组件和文件管理两节。所以自己整理一个中文简明笔记。
 
-教程展示一个Angular应用程序，涉及如下技术：
+教程展示一个Angular应用程序：
+
+<img src="https://github.com/Mqleaf/Notes/blob/master/phonecat.img/catalog_screen.png"/>
+
+涉及如下技术：
 
 视图和模型的双向数据绑定；
 
@@ -107,6 +111,10 @@ app/index.html:
 
 这一行展示了Angular模板应用的两个核心功能：{{ }}进行绑定，简单表达式'yet'+'!'可以用于绑定。
 
+程序结构如下：
+
+<img src="https://github.com/Mqleaf/Notes/blob/master/phonecat.img/tutorial_00.png"/>
+
 # 1 静态模板
 ###重置项目
 >git checkout -f step-1
@@ -136,8 +144,6 @@ app/index.html:
 
 #2 AngularJS模板
 
-###使用模型-视图-控制器（MVC）模式解耦代码和分离关注点。
-
 ###视图和模板
 视图是模型通过HTML模板渲染之后的映射。这意味着，不论模型什么时候发生变化，AngularJS会实时更新结合点，随之更新视图。
 
@@ -162,6 +168,8 @@ app/index.html:
 * ng-repeat="phone in phones"是一个AngularJS迭代器。这个迭代器告诉AngularJS用第一个\<li\>标签作为模板为列表中的每一部手机创建一个\<li\>元素。
 
 * {{phone.name}}和{{phone.snippet}}是我们应用的一个数据模型引用，这些我们在PhoneListCtrl控制器里面都设置好了。
+
+<img src="https://github.com/Mqleaf/Notes/blob/master/phonecat.img/tutorial_02.png"/>
 
 ###模型和控制器
 在PhoneListCtrl控制器里面初始化了数据模型（这里只是一个包含了数组的函数，数组中存储的对象是手机数据列表）。
@@ -214,7 +222,7 @@ angular.
     }
   });
 ```
- 可以在视图中引入<greetUser></greetUser>，Angular将它扩展为DOM子树，由模板生成结构，控制器进行管理。
+ 可以在视图中引入\<greetUser\>\</greetUser\>，Angular将它扩展为DOM子树，由模板生成结构，控制器进行管理。
  默认情况下，组件使用$ CTRL作为控制器的别名。
 
 ###在代码中使用组件
@@ -270,15 +278,17 @@ angular.
     }
   });
 ```
-###为什么使用组件
+使用组件的好处：
 
-1)让index.html更简洁；
+* 让index.html更简洁；
 
-2)更好地分离视图和模型，修改index.html时不会不小心破坏组件；
+* 更好地分离视图和模型，修改index.html时不会不小心破坏组件；
 
-3)组件可以单独测试；
+* 组件可以单独测试；
 
-4)组件可以复用
+* 组件可以复用
+
+<img src="https://github.com/Mqleaf/Notes/blob/master/phonecat.img/tutorial_03.png"/>
 
 ###组件测试
 app/phone-list.component.spec.js:
@@ -459,6 +469,8 @@ app/phone-list/phone-list.template.html:
 * 添加了一个<input>标签，并且使用AngularJS的$filter函数来处理ngRepeat指令的输入。
 * 数据绑定：输入框和过滤器绑定"$ctrl.query"，当用户向输入框输入值时，过滤器可以马上获取该值。
 * 搜索功能：filter函数使用query的值过滤数据，得到匹配query的手机数组。迭代器会根据filter生成的手机数组来自动更新视图。
+
+<img src="https://github.com/Mqleaf/Notes/blob/master/phonecat.img/tutorial_05.png"/>
 
 ###端到端测试
 e2e-tests/scenarios.js:
