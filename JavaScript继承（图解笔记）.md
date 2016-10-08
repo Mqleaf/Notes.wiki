@@ -1,5 +1,3 @@
-复习了JavaScript的面向对象，也该整理一下笔记。
-
 JavaScript有多种继承模式，总结起来用到的方法有：原型链的传递、构造函数的借用、对象的复制。
 
 <img src="https://github.com/Mqleaf/Notes/blob/master/JS_inherit/table.png" alt="对比图" width="70%" height="70%">
